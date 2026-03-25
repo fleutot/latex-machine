@@ -1,0 +1,22 @@
+#!/bin/bash
+set -e
+
+if [ $# -lt 1 ]; then
+    echo "Usage: $0 <file.tex>"
+    exit 1
+fi
+
+TEX_FILE="$1"
+
+if [ ! -f "$TEX_FILE" ]; then
+    echo "Error: file '$TEX_FILE' not found"
+    exit 1
+fi
+
+TEX_DIR="$(cd "$(dirname "$TEX_FILE")" && pwd)"
+TEX_NAME="$(basename "$TEX_FILE")"
+
+docker run --rm \
+    -v "$TEX_DIR:/workspace" \
+    latex-machine \
+    "$TEX_NAME"
