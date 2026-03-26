@@ -6,6 +6,14 @@ if [ $# -lt 1 ]; then
     exit 1
 fi
 
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+
+# Build the Docker image if it doesn't exist yet
+if ! docker image inspect latex-machine >/dev/null 2>&1; then
+    echo "Docker image 'latex-machine' not found. Building..."
+    docker build -t latex-machine "$SCRIPT_DIR"
+fi
+
 TEX_FILE="$1"
 
 if [ ! -f "$TEX_FILE" ]; then
