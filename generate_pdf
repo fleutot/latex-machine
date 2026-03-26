@@ -16,6 +16,15 @@ fi
 TEX_DIR="$(cd "$(dirname "$TEX_FILE")" && pwd)"
 TEX_NAME="$(basename "$TEX_FILE")"
 
+# Run twice: first pass builds aux/toc, second pass resolves cross-references
+# and tikz remember-picture overlays
+echo "Pass 1/2..."
+docker run --rm \
+    -v "$TEX_DIR:/workspace" \
+    latex-machine \
+    "$TEX_NAME"
+
+echo "Pass 2/2..."
 docker run --rm \
     -v "$TEX_DIR:/workspace" \
     latex-machine \
